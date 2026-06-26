@@ -1,0 +1,63 @@
+/* Fuente moderna */
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Título con efecto neon */
+.neon-title {
+  font-size: 2.5rem;
+  color: #ff4dff;
+  text-shadow: 0 0 10px #ff4dff, 0 0 20px #ff1aff, 0 0 30px #ff66ff;
+}
+
+/* Cards con gradiente */
+.bg-gradient {
+  background: linear-gradient(135deg, #1a1a1a, #2d0036);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+/* Inputs oscuros */
+.form-control-dark {
+  background-color: #2c2c2c;
+  color: #f8f9fa;
+  border: 1px solid #444;
+}
+
+.form-control-dark::placeholder {
+  color: #aaa;
+}
+
+/* Botón neon */
+.btn-neon {
+  background-color: #ff4dff;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #ff4dff, 0 0 20px #ff1aff;
+}
+
+.btn-neon:hover {
+  background-color: #e600e6;
+  box-shadow: 0 0 20px #ff66ff, 0 0 40px #ff1aff;
+}
+
+/* Botón glow verde */
+.btn-glow {
+  box-shadow: 0 0 10px #00ff99, 0 0 20px #00cc7a;
+}
+
+/* Texto con glow */
+.text-glow {
+  color: #ffccff;
+  text-shadow: 0 0 5px #ff66ff, 0 0 10px #ff1aff;
+}
+
+/* Historial */
+#lista-historial .list-group-item {
+  background-color: transparent;
+  color: #f8f9fa;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
