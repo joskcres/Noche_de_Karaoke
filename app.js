@@ -58,23 +58,18 @@ class Queue {
         let counter = 0
         let currentNode = this.firts.next
         let prevNode = this.firts
-        if (prevNode.nombre.toLowerCase().includes(value)) {
+        if (prevNode.nombre.toLowerCase()==value) {
             this.dequeue()
             return prevNode
         }
         while (counter !== this.length) {
-            if (currentNode.nombre.toLowerCase().includes(value)) {
+            if (currentNode.nombre.toLowerCase()==value) {
                 encontrado = true
                 return prevNode
             }
             prevNode = prevNode.next
             currentNode = currentNode.next
             counter++
-        }
-        if(!encontrado){
-            console.log('no encontre nada tu')
-        }else{
-            console.log('listo')
         }
         return prevNode
     }
@@ -116,6 +111,8 @@ let historial = document.querySelector('#historyList')
 let listaHistorial = new Queue()
 let enEscenario = []
 let formCancelar = document.querySelector('#formCancelar')
+let opciones = document.querySelector('.opciones')
+let select = document.querySelector('select')
 //eventos
 
 
@@ -123,7 +120,6 @@ let formCancelar = document.querySelector('#formCancelar')
 let voces = [];
 const obtenerVoces = () => {
     voces = speechSynthesis.getVoices()
-    console.log(voces)
 }
 
 
@@ -168,8 +164,10 @@ const dibujarListaEspera = () => {
         listaEsperaVisual.innerHTML = '<li class="list-group-item text-muted">La cola está vacía</li>'
         siguiente.textContent = '---'
         numeroEnEspera.textContent = 0
+        opciones.innerHTML = colaDeEspera.dibujarOpcines()
     } else {
         listaEsperaVisual.innerHTML = colaDeEspera.dibujarHTML()
+        opciones.innerHTML = colaDeEspera.dibujarOpcines()
         siguiente.textContent = colaDeEspera.firts.nombre
         numeroEnEspera.textContent = colaDeEspera.length
     }
@@ -185,7 +183,9 @@ const dibujarHistorial = () => {
 
 formCancelar.addEventListener('submit', (event) => {
     event.preventDefault()
-    colaDeEspera.delete(formCancelar.cancelar.value.toLowerCase())
+    if (select.value != 'nada') {
+        colaDeEspera.delete(select.value.toLowerCase())
+    }
     dibujarListaEspera()
     formCancelar.reset()
 })
