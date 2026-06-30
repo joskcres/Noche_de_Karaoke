@@ -135,6 +135,14 @@ const hablar = (mensaje) => {
     let textoEscrito = new SpeechSynthesisUtterance(mensaje);
     textoEscrito.voice = voces[5]
     speechSynthesis.speak(textoEscrito)
+
+    //propiedades para saber si empezo a reprodcuir audio o si ya terminó
+    textoEscrito.onstart = () => {
+        LlamarSiguiente.disabled = true
+    };
+    textoEscrito.onend = () => {
+        LlamarSiguiente.disabled = false
+    }
 }
 speechSynthesis.onvoiceschanged = obtenerVoces
 //
