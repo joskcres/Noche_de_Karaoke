@@ -58,12 +58,12 @@ class Queue {
         let counter = 0
         let currentNode = this.firts.next
         let prevNode = this.firts
-        if (prevNode.nombre.toLowerCase()==value) {
+        if (prevNode.nombre.toLowerCase() == value) {
             this.dequeue()
             return prevNode
         }
         while (counter !== this.length) {
-            if (currentNode.nombre.toLowerCase()==value) {
+            if (currentNode.nombre.toLowerCase() == value) {
                 encontrado = true
                 return prevNode
             }
@@ -93,6 +93,13 @@ class Queue {
         return html
     }
 
+    limpiarCola() {
+        this.length = 0
+        this.firts = 0
+        this.last = 0
+        return 'Listo'
+    }
+
 }
 
 //variables
@@ -113,6 +120,7 @@ let enEscenario = []
 let formCancelar = document.querySelector('#formCancelar')
 let opciones = document.querySelector('.opciones')
 let select = document.querySelector('select')
+let btnLimpiar = document.querySelector('#btnClearQueue')
 //eventos
 
 
@@ -188,4 +196,9 @@ formCancelar.addEventListener('submit', (event) => {
     }
     dibujarListaEspera()
     formCancelar.reset()
+})
+
+btnLimpiar.addEventListener('click', (event) => {
+    colaDeEspera.limpiarCola()
+    dibujarListaEspera()
 })
